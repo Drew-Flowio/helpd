@@ -31,6 +31,7 @@
   --glitch-line: rgba(92, 208, 208, 0.06);
   --border-subtle: rgba(255, 255, 255, 0.04);
   --reading-width: 680px;
+  --reading-scale: 1;
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'EB Garamond', serif;
   --font-mono: 'Space Mono', monospace;
@@ -315,6 +316,19 @@ body {
   border-color: var(--accent-red);
   color: var(--accent-red);
 }
+
+.nav-size-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-right: 0.25rem;
+}
+
+.nav-size-btn[data-size="small"] { font-size: 0.65rem; }
+.nav-size-btn[data-size="medium"] { font-size: 0.8rem; }
+.nav-size-btn[data-size="large"] { font-size: 0.95rem; }
 
 /* ─── AUDIO PLAYER ───────────────────────────────────────── */
 .audio-player {
@@ -625,12 +639,17 @@ body {
   opacity: 0.4;
 }
 
+/* ─── TEXT SIZE (small / medium / large) ───────────────────── */
+body.reading-size-small { --reading-scale: 0.875; }
+body.reading-size-medium { --reading-scale: 1; }
+body.reading-size-large { --reading-scale: 1.2; }
+
 /* ─── READING TYPOGRAPHY ─────────────────────────────────── */
 .chapter-content p {
   margin-bottom: 1.3em;
   text-indent: 1.5em;
   color: var(--text-primary);
-  font-size: 1.05rem;
+  font-size: calc(1.05rem * var(--reading-scale));
   line-height: 1.85;
 }
 
@@ -646,7 +665,7 @@ body {
   padding: 1.5em 0;
   color: var(--text-dim);
   letter-spacing: 0.5em;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale));
 }
 
 .chapter-content blockquote {
@@ -656,13 +675,13 @@ body {
   background: rgba(204, 34, 34, 0.03);
   font-style: italic;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--reading-scale));
   line-height: 1.8;
 }
 
 .chapter-content .case-item {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: calc(0.7rem * var(--reading-scale));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent-teal);
@@ -674,7 +693,7 @@ body {
 /* Biometric readings at chapter starts */
 .chapter-content p:first-child {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale));
   line-height: 1.9;
   color: var(--text-dim);
   letter-spacing: 0.02em;
@@ -806,7 +825,7 @@ body {
   .audio-player { padding: 0.6rem 1rem; }
   .audio-volume { display: none; }
   .nav { padding: 0.6rem 1rem; }
-  .chapter-content p { font-size: 1rem; }
+  .chapter-content p { font-size: calc(1rem * var(--reading-scale)); }
 }
 
 /* ─── FADE-IN ANIMATIONS ─────────────────────────────────── */
@@ -845,6 +864,10 @@ body {
 <nav class="nav" id="nav">
   <div class="nav-brand">hel<span class="red">p</span>d</div>
   <div class="nav-controls">
+    <span class="nav-size-label" aria-hidden="true">Text</span>
+    <button class="nav-btn nav-size-btn" data-size="small" title="Small text">A</button>
+    <button class="nav-btn nav-size-btn" data-size="medium" title="Medium text">A</button>
+    <button class="nav-btn nav-size-btn" data-size="large" title="Large text">A</button>
     <button class="nav-btn" id="tocToggle">Contents</button>
     <button class="nav-btn" id="audioToggle">Listen</button>
     <button class="nav-btn" id="topBtn">Top</button>
@@ -911,7 +934,7 @@ body {
     <label>🔊</label>
     <input type="range" min="0" max="1" step="0.05" value="1" id="volumeSlider">
   </div>
-  <div class="audio-upload-zone" id="uploadZone">
+  <div class="audio-upload-zone" id="uploadZone" style="display: none;">
     <label for="audioFile">Load MP3</label>
     <input type="file" id="audioFile" accept="audio/*">
   </div>
@@ -980,6 +1003,9 @@ function renderBook() {
   container.innerHTML = html;
   tocList.innerHTML = tocHtml;
 
+  // Make all book content visible so the full book is readable (no fade-in hiding later sections)
+  container.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+
   // Bind TOC clicks
   document.querySelectorAll('.toc-item').forEach(item => {
     item.addEventListener('click', () => {
@@ -991,12 +1017,12 @@ function renderBook() {
     });
   });
 
-  // Intersection observer for fade-in
+  // Optional: observer for any future fade-in elements (book content is already visible above)
   const observer = new IntersectionObserver(
     entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
     { threshold: 0.05, rootMargin: '0px 0px -50px 0px' }
   );
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  container.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 }
 
 // ─── NAVIGATION ───────────────────────────────────────────
@@ -1038,7 +1064,31 @@ function closeToc() {
   tocPanel.classList.remove('open');
 }
 
+// ─── TEXT SIZE ────────────────────────────────────────────
+const TEXT_SIZE_KEY = 'helpd-reading-size';
+function setTextSize(size) {
+  document.body.classList.remove('reading-size-small', 'reading-size-medium', 'reading-size-large');
+  document.body.classList.add('reading-size-' + size);
+  document.querySelectorAll('.nav-size-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.size === size);
+  });
+  try { localStorage.setItem(TEXT_SIZE_KEY, size); } catch (e) {}
+}
+document.querySelectorAll('.nav-size-btn').forEach(btn => {
+  btn.addEventListener('click', () => setTextSize(btn.dataset.size));
+});
+(function () {
+  try {
+    const saved = localStorage.getItem(TEXT_SIZE_KEY);
+    if (saved && ['small', 'medium', 'large'].includes(saved)) setTextSize(saved);
+    else setTextSize('medium');
+  } catch (e) { setTextSize('medium'); }
+})();
+
 // ─── AUDIO PLAYER ─────────────────────────────────────────
+const AUDIOBOOK_URL = 'helpdAUDIO30.MP3';
+const AUDIOBOOK_TITLE = 'helpd — Audiobook';
+
 let audio = new Audio();
 let isPlaying = false;
 
@@ -1052,7 +1102,16 @@ const volumeSlider = document.getElementById('volumeSlider');
 const audioFileInput = document.getElementById('audioFile');
 const uploadZone = document.getElementById('uploadZone');
 
+function loadAudiobook() {
+  if (!audio.src || audio.src === window.location.href || !audio.src.includes(AUDIOBOOK_URL)) {
+    audio.src = AUDIOBOOK_URL;
+    document.getElementById('audioTitle').textContent = AUDIOBOOK_TITLE;
+    audio.load();
+  }
+}
+
 function showAudioPlayer() {
+  loadAudiobook();
   audioPlayer.classList.add('visible');
 }
 
@@ -1064,16 +1123,10 @@ function hideAudioPlayer() {
 }
 
 document.getElementById('audioToggle').addEventListener('click', showAudioPlayer);
-document.getElementById('heroAudioBtn').addEventListener('click', () => {
-  showAudioPlayer();
-  // If no audio loaded yet, trigger file picker
-  if (!audio.src || audio.src === window.location.href) {
-    setTimeout(() => audioFileInput.click(), 300);
-  }
-});
+document.getElementById('heroAudioBtn').addEventListener('click', showAudioPlayer);
 document.getElementById('audioClose').addEventListener('click', hideAudioPlayer);
 
-// File upload
+// Optional: allow loading a different file (e.g. for testing)
 audioFileInput.addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (file) {
