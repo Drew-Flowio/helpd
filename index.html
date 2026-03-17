@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>helpd — The System That Solved Suffering</title>
+<meta name="description" content="Read or listen to helpd by Andrew C. Isemov. A dystopian literary novel about a world where AI eliminates suffering — and what disappears along with the pain.">
+<meta property="og:title" content="helpd — The System That Solved Suffering">
+<meta property="og:description" content="A dystopian literary novel by Andrew C. Isemov">
+<meta property="og:image" content="cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   HELPD — Book Website
+   Aesthetic: Dark digital glitch meets literary restraint
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-deep: #040408;
+  --bg-surface: #0a0a12;
+  --bg-elevated: #0f0f1a;
+  --text-primary: #c8c8d0;
+  --text-secondary: #888898;
+  --text-dim: #555568;
+  --accent-red: #cc2222;
+  --accent-red-glow: rgba(204, 34, 34, 0.3);
+  --accent-teal: #5cd0d0;
+  --accent-teal-dim: rgba(92, 208, 208, 0.15);
+  --glitch-line: rgba(92, 208, 208, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --reading-width: 680px;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-red) var(--bg-deep);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 3px; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-red);
+  color: white;
+}
+
+/* ─── GLITCH BACKGROUND ──────────────────────────────────── */
+.glitch-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--glitch-line) 2px,
+      var(--glitch-line) 3px
+    );
+}
+
+.glitch-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(92, 208, 208, 0.02) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(204, 34, 34, 0.015) 0%, transparent 50%);
+}
+
+/* ─── HERO SECTION ───────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, 
+    rgba(4,4,8,0) 0%, 
+    rgba(4,4,8,0.3) 40%,
+    rgba(4,4,8,0.95) 100%
+  );
+  z-index: 1;
+}
+
+.hero-cover {
+  position: relative;
+  z-index: 2;
+  width: 320px;
+  max-width: 80vw;
+  animation: coverFloat 6s ease-in-out infinite;
+}
+
+.hero-cover img {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.8),
+    0 0 120px rgba(204, 34, 34, 0.08),
+    0 0 200px rgba(92, 208, 208, 0.04);
+}
+
+@keyframes coverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.hero-title .red { color: var(--accent-red); }
+
+.hero-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.hero-author {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-teal);
+  opacity: 0.6;
+}
+
+.hero-description {
+  max-width: 560px;
+  margin: 2.5rem auto 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  border-color: var(--accent-red);
+  color: var(--text-primary);
+  box-shadow: 0 0 30px var(--accent-red-glow);
+}
+
+.btn-primary {
+  border-color: var(--accent-red);
+  color: var(--text-primary);
+  background: rgba(204, 34, 34, 0.08);
+}
+
+.btn-primary:hover {
+  background: rgba(204, 34, 34, 0.15);
+  box-shadow: 0 0 40px var(--accent-red-glow);
+}
+
+/* ─── SCROLL INDICATOR ───────────────────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.scroll-hint span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--accent-teal), transparent);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ─── NAVIGATION BAR ─────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0.8rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(4, 4, 8, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+
+.nav.visible { transform: translateY(0); }
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.nav-brand .red { color: var(--accent-red); }
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-btn {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+.nav-btn.active {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+/* ─── AUDIO PLAYER ───────────────────────────────────────── */
+.audio-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0.8rem 2rem;
+  background: rgba(10, 10, 18, 0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.audio-player.visible { display: flex; }
+
+.audio-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-red);
+  background: rgba(204, 34, 34, 0.1);
+  color: var(--accent-red);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.audio-play-btn:hover {
+  background: rgba(204, 34, 34, 0.2);
+  box-shadow: 0 0 20px var(--accent-red-glow);
+}
+
+.audio-info {
+  flex-shrink: 0;
+  min-width: 100px;
+}
+
+.audio-info .title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.audio-info .time {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+}
+
+.audio-progress-wrap {
+  flex: 1;
+  min-width: 150px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.audio-progress-track {
+  width: 100%;
+  height: 2px;
+  background: var(--border-subtle);
+  border-radius: 1px;
+  position: relative;
+  overflow: visible;
+}
+
+.audio-progress-fill {
+  height: 100%;
+  background: var(--accent-red);
+  border-radius: 1px;
+  width: 0%;
+  position: relative;
+  transition: width 0.1s linear;
+}
+
+.audio-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red-glow);
+}
+
+.audio-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.audio-volume label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.audio-volume input[type="range"] {
+  width: 60px;
+  height: 2px;
+  -webkit-appearance: none;
+  background: var(--border-subtle);
+  border-radius: 1px;
+  outline: none;
+}
+
+.audio-volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  cursor: pointer;
+}
+
+.audio-upload-zone {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audio-upload-zone label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border: 1px dashed var(--text-dim);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.audio-upload-zone label:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+.audio-upload-zone input { display: none; }
+
+.audio-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.3rem;
+  transition: color 0.3s;
+}
+
+.audio-close:hover { color: var(--text-primary); }
+
+/* ─── TABLE OF CONTENTS (SIDEBAR) ────────────────────────── */
+.toc-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(4, 4, 8, 0.85);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.toc-overlay.open { opacity: 1; pointer-events: all; }
+
+.toc-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 340px;
+  max-width: 85vw;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  z-index: 91;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+.toc-panel.open { transform: translateX(0); }
+
+.toc-header {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toc-item {
+  display: block;
+  padding: 0.7rem 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.toc-item:hover { color: var(--text-primary); padding-left: 0.5rem; }
+.toc-item.act-item {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-top: 1.5rem;
+  padding-bottom: 0.3rem;
+}
+
+.toc-item.act-item:hover { padding-left: 0; }
+
+/* ─── READING AREA ───────────────────────────────────────── */
+.reading-container {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-section {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.chapter-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-top: 2rem;
+}
+
+.chapter-label {
+  display: none;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.act-divider {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  text-align: center;
+}
+
+.act-divider h2 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 1rem;
+}
+
+.act-divider .act-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.act-divider .epigraph {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  margin-top: 2rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.act-divider .divider-line {
+  width: 60px;
+  height: 1px;
+  background: var(--accent-red);
+  margin: 2rem auto;
+  opacity: 0.4;
+}
+
+/* ─── READING TYPOGRAPHY ─────────────────────────────────── */
+.chapter-content p {
+  margin-bottom: 1.3em;
+  text-indent: 1.5em;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.chapter-content p:first-child { text-indent: 0; }
+
+.chapter-content p em {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.chapter-content .scene-break {
+  text-align: center;
+  padding: 1.5em 0;
+  color: var(--text-dim);
+  letter-spacing: 0.5em;
+  font-size: 0.8rem;
+}
+
+.chapter-content blockquote {
+  margin: 2em 0;
+  padding: 1.5em 2em;
+  border-left: 2px solid var(--accent-red);
+  background: rgba(204, 34, 34, 0.03);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.chapter-content .case-item {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin: 3em 0 1.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--accent-teal-dim);
+}
+
+/* Biometric readings at chapter starts */
+.chapter-content p:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+  text-indent: 0;
+  padding: 1em 1.5em;
+  background: rgba(92, 208, 208, 0.03);
+  border-left: 2px solid var(--accent-teal-dim);
+  margin-bottom: 2em;
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────── */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent-red);
+  z-index: 101;
+  width: 0%;
+  transition: width 0.15s linear;
+  box-shadow: 0 0 8px var(--accent-red-glow);
+}
+
+/* ─── BOOK IMAGES ────────────────────────────────────────── */
+.book-image {
+  max-width: var(--reading-width);
+  margin: 2rem auto 3rem;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.book-image img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 2px;
+  opacity: 0.85;
+  filter: contrast(1.05) brightness(0.9);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.6),
+    0 0 80px rgba(204, 34, 34, 0.04);
+  transition: opacity 0.6s ease;
+}
+
+.book-image img:hover {
+  opacity: 1;
+  filter: contrast(1.05) brightness(1);
+}
+
+.book-image.act-image {
+  padding: 4rem 2rem;
+}
+
+.book-image.act-image img {
+  max-height: 60vh;
+  opacity: 0.75;
+}
+
+.book-image.act-image img:hover {
+  opacity: 0.95;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-title .red { color: var(--accent-red); }
+
+.footer-author {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-teal);
+  opacity: 0.5;
+  margin-bottom: 2rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+  border-color: var(--accent-red);
+  color: var(--text-primary);
+}
+
+.footer-copy {
+  margin-top: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { font-size: 17px; }
+  .chapter-section { padding: 3rem 1.2rem 4rem; }
+  .hero-cover { width: 240px; }
+  .audio-player { padding: 0.6rem 1rem; }
+  .audio-volume { display: none; }
+  .nav { padding: 0.6rem 1rem; }
+  .chapter-content p { font-size: 1rem; }
+}
+
+/* ─── FADE-IN ANIMATIONS ─────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered hero animations */
+.hero-cover { animation: fadeUp 1.2s ease forwards; }
+.hero-text { animation: fadeUp 1.2s 0.3s ease both; }
+.hero-description { animation: fadeUp 1.2s 0.5s ease both; }
+.hero-cta { animation: fadeUp 1.2s 0.7s ease both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Glitch background texture -->
+<div class="glitch-bg"></div>
+
+<!-- Reading progress bar -->
+<div class="reading-progress" id="progressBar"></div>
+
+<!-- Fixed navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-brand">hel<span class="red">p</span>d</div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="tocToggle">Contents</button>
+    <button class="nav-btn" id="audioToggle">Listen</button>
+    <button class="nav-btn" id="topBtn">Top</button>
+  </div>
+</nav>
+
+<!-- Table of Contents panel -->
+<div class="toc-overlay" id="tocOverlay"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header">Table of Contents</div>
+  <div id="tocList"></div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-cover">
+    <img src="cover.png" alt="helpd — The System That Solved Suffering by Andrew C. Isemov" />
+  </div>
+  <div class="hero-text">
+    <h1 class="hero-title">hel<span class="red">p</span>d</h1>
+    <div class="hero-subtitle">The System That Solved Suffering</div>
+    <div class="hero-author">Andrew C. Isemov</div>
+  </div>
+  <p class="hero-description">
+    For centuries, humanity believed the greatest threat to the soul would arrive in violence — through war, tyranny, or the burning of sacred things. But what if it came another way? In a world where technology quietly removes suffering, answers every question, and guides every decision, life becomes calmer, safer… perfect. No one can name what's missing. No one can prove it. But somewhere in the quiet spaces between perfect solutions, a forgotten hunger is waiting to be remembered.
+  </p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" onclick="scrollToReading()">Begin Reading</button>
+    <button class="btn" id="heroAudioBtn">Listen to Audiobook</button>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Reading Area (populated by JS) -->
+<main class="reading-container" id="readingContainer"></main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-title">hel<span class="red">p</span>d</div>
+  <div class="footer-author">Andrew C. Isemov</div>
+  <div class="footer-links">
+    <a href="#" onclick="scrollToTop(); return false;">Back to Top</a>
+    <a href="https://amazon.com" target="_blank">Buy on Amazon</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Andrew C. Isemov. All rights reserved.</div>
+</footer>
+
+<!-- Audio Player (fixed bottom) -->
+<div class="audio-player" id="audioPlayer">
+  <button class="audio-play-btn" id="playPauseBtn" title="Play/Pause">▶</button>
+  <div class="audio-info">
+    <div class="title" id="audioTitle">Audiobook</div>
+    <div class="time"><span id="currentTime">0:00</span> / <span id="totalTime">0:00</span></div>
+  </div>
+  <div class="audio-progress-wrap" id="progressWrap">
+    <div class="audio-progress-track">
+      <div class="audio-progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="audio-volume">
+    <label>🔊</label>
+    <input type="range" min="0" max="1" step="0.05" value="1" id="volumeSlider">
+  </div>
+  <div class="audio-upload-zone" id="uploadZone">
+    <label for="audioFile">Load MP3</label>
+    <input type="file" id="audioFile" accept="audio/*">
+  </div>
+  <button class="audio-close" id="audioClose" title="Close player">✕</button>
+</div>
+
+<!-- Book Data -->
+<script src="book_data.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   HELPD — Site Logic
+   ═══════════════════════════════════════════════════════════ */
+
+// ─── RENDER BOOK ──────────────────────────────────────────
+function renderBook() {
+  const container = document.getElementById('readingContainer');
+  const tocList = document.getElementById('tocList');
+  let html = '';
+  let tocHtml = '';
+  let sectionIndex = 0;
+
+  BOOK_DATA.forEach((section, i) => {
+    const sectionId = `section-${i}`;
+    const imgHtml = section.image ? `<div class="book-image${section.type === 'act' ? ' act-image' : ''} fade-in"><img src="${section.image}" alt="" loading="lazy" /></div>` : '';
+
+    if (section.type === 'act') {
+      // Act divider with image
+      html += imgHtml;
+      html += `
+        <div class="act-divider fade-in" id="${sectionId}">
+          <div class="divider-line"></div>
+          <h2>${section.title}</h2>
+          ${section.subtitle ? `<div class="act-subtitle">${section.subtitle}</div>` : ''}
+          ${section.html && section.html.trim() ? `<div class="epigraph">${section.html}</div>` : ''}
+          <div class="divider-line"></div>
+        </div>`;
+      tocHtml += `<button class="toc-item act-item" data-target="${sectionId}">${section.title}${section.subtitle ? ' — ' + section.subtitle : ''}</button>`;
+    
+    } else if (section.type === 'prologue') {
+      html += `
+        <section class="chapter-section fade-in" id="${sectionId}">
+          <div class="chapter-header">
+            <div class="chapter-label">Prologue</div>
+            <h2 class="chapter-title">${section.title}</h2>
+          </div>
+          ${imgHtml}
+          <div class="chapter-content prologue-content">${section.html}</div>
+        </section>`;
+      tocHtml += `<button class="toc-item" data-target="${sectionId}">${section.title}</button>`;
+    
+    } else if (section.type === 'chapter') {
+      html += `
+        <section class="chapter-section fade-in" id="${sectionId}">
+          <div class="chapter-header">
+            <div class="chapter-label">Chapter</div>
+            <h2 class="chapter-title">${section.title}</h2>
+          </div>
+          ${imgHtml}
+          <div class="chapter-content">${section.html}</div>
+        </section>`;
+      tocHtml += `<button class="toc-item" data-target="${sectionId}">${section.title}</button>`;
+    }
+  });
+
+  container.innerHTML = html;
+  tocList.innerHTML = tocHtml;
+
+  // Bind TOC clicks
+  document.querySelectorAll('.toc-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const target = document.getElementById(item.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeToc();
+      }
+    });
+  });
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.05, rootMargin: '0px 0px -50px 0px' }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroHeight = document.getElementById('hero').offsetHeight;
+
+  // Show nav after hero
+  if (scrollY > heroHeight * 0.7) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+
+  // Reading progress
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = Math.min((scrollY / docHeight) * 100, 100);
+  document.getElementById('progressBar').style.width = progress + '%';
+
+  lastScroll = scrollY;
+});
+
+// ─── TABLE OF CONTENTS ───────────────────────────────────
+const tocOverlay = document.getElementById('tocOverlay');
+const tocPanel = document.getElementById('tocPanel');
+
+document.getElementById('tocToggle').addEventListener('click', () => {
+  tocOverlay.classList.toggle('open');
+  tocPanel.classList.toggle('open');
+});
+
+tocOverlay.addEventListener('click', closeToc);
+
+function closeToc() {
+  tocOverlay.classList.remove('open');
+  tocPanel.classList.remove('open');
+}
+
+// ─── AUDIO PLAYER ─────────────────────────────────────────
+let audio = new Audio();
+let isPlaying = false;
+
+const audioPlayer = document.getElementById('audioPlayer');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const progressFill = document.getElementById('progressFill');
+const progressWrap = document.getElementById('progressWrap');
+const currentTimeEl = document.getElementById('currentTime');
+const totalTimeEl = document.getElementById('totalTime');
+const volumeSlider = document.getElementById('volumeSlider');
+const audioFileInput = document.getElementById('audioFile');
+const uploadZone = document.getElementById('uploadZone');
+
+function showAudioPlayer() {
+  audioPlayer.classList.add('visible');
+}
+
+function hideAudioPlayer() {
+  audioPlayer.classList.remove('visible');
+  audio.pause();
+  isPlaying = false;
+  playPauseBtn.textContent = '▶';
+}
+
+document.getElementById('audioToggle').addEventListener('click', showAudioPlayer);
+document.getElementById('heroAudioBtn').addEventListener('click', () => {
+  showAudioPlayer();
+  // If no audio loaded yet, trigger file picker
+  if (!audio.src || audio.src === window.location.href) {
+    setTimeout(() => audioFileInput.click(), 300);
+  }
+});
+document.getElementById('audioClose').addEventListener('click', hideAudioPlayer);
+
+// File upload
+audioFileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    audio.src = url;
+    document.getElementById('audioTitle').textContent = file.name.replace(/\.[^.]+$/, '');
+    uploadZone.style.display = 'none';
+    audio.load();
+  }
+});
+
+// Play/pause
+playPauseBtn.addEventListener('click', () => {
+  if (!audio.src) return;
+  if (isPlaying) {
+    audio.pause();
+    playPauseBtn.textContent = '▶';
+  } else {
+    audio.play();
+    playPauseBtn.textContent = '❚❚';
+  }
+  isPlaying = !isPlaying;
+});
+
+// Progress
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    const pct = (audio.currentTime / audio.duration) * 100;
+    progressFill.style.width = pct + '%';
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    totalTimeEl.textContent = formatTime(audio.duration);
+  }
+});
+
+audio.addEventListener('loadedmetadata', () => {
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+// Seek
+progressWrap.addEventListener('click', (e) => {
+  if (!audio.duration) return;
+  const rect = progressWrap.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = pct * audio.duration;
+});
+
+// Volume
+volumeSlider.addEventListener('input', (e) => {
+  audio.volume = parseFloat(e.target.value);
+});
+
+function formatTime(sec) {
+  if (!sec || isNaN(sec)) return '0:00';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  if (h > 0) return `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+// ─── UTILITIES ────────────────────────────────────────────
+function scrollToReading() {
+  const first = document.getElementById('section-0');
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('topBtn').addEventListener('click', scrollToTop);
+
+// ─── INIT ─────────────────────────────────────────────────
+renderBook();
+</script>
+</body>
+</html>
